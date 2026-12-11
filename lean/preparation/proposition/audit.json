@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The identity is a group element with its own multiplicity, and the two distinct three cycles are inverses.",
+      "clause": "group-and-labels",
+      "conclusion": "The resulting group and composition convention identify the identity, the two three cycles, and the three transpositions used in the counts.",
+      "definitions": "The three swaps are the transpositions of the three distinct pairs of letters. The first and third swaps compose to the named three cycle when the right factor acts first.",
+      "dependencies": "Mathlib provides the finite type, the permutation group structure, transpositions, and multiplication of permutations.",
+      "hypotheses": "Adding one to the labels of the finite type with three elements recovers the manuscript labels from one through three.",
+      "nonvacuity": "The swaps act on distinct letters and the chosen cycle has order three, so the named counts refer to six distinct permutations.",
+      "quantifiers": "The same permutation group is fixed before all multisets and witness functions are quantified.",
+      "scope_and_credit": "This specialization implements the group named in Aliabadi’s Problem Seven dot One and the letter convention used in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes six repetitions of a single element and multisets with zero multiplicities for some group elements. It excludes sizes other than six.",
+      "clause": "domain-and-cardinality",
+      "conclusion": "Every multiset satisfying this condition is covered by the ensuing equivalence, including multisets for which realization fails.",
+      "definitions": "Multiset cardinality counts occurrences and therefore agrees with the convention in Section Two of the paper.",
+      "dependencies": "The type of permutations and the cardinality operation are supplied by Mathlib.",
+      "hypotheses": "The sole input condition after fixing the group is that the multiset contains exactly six entries with multiplicity.",
+      "nonvacuity": "A multiset made of six copies of the identity is an explicit member of the quantified domain.",
+      "quantifiers": "The universal quantifier ranges over every multiset of permutations of three letters before the cardinality implication.",
+      "scope_and_credit": "The domain follows Problem Seven dot One on page seventeen and the multiplicity convention before Definition Two dot One on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Quotients at different indices may coincide. Agreement of the two functions at an index contributes an identity occurrence.",
+      "clause": "right-quotient-realization",
+      "conclusion": "The map of the multiset of all indices yields exactly the input multiset, so the equality records every quotient occurrence.",
+      "definitions": "An index contributes the value of the first bijection multiplied on the right by the inverse of the value of the second bijection at the same index.",
+      "dependencies": "The clause uses function bijectivity, the underlying multiset of the universal finite set, multiset map, and the permutation group inverse.",
+      "hypotheses": "Both functions run from the finite type of six indices onto the full permutation group. Relabeling the indices by adding one gives the set used in the manuscript.",
+      "nonvacuity": "Taking the two witness functions equal and bijective realizes six copies of the identity.",
+      "quantifiers": "Both witness functions are existentially quantified for each input multiset and are required to be bijections individually.",
+      "scope_and_credit": "This clause instantiates Mohsen Aliabadi’s Definition Two dot One on page five with the group from Problem Seven dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent element has multiplicity zero. An identity occurrence increases the first entry of the even list.",
+      "clause": "multiplicity-triples",
+      "conclusion": "Both triples in the manuscript are reproduced by the two ordered lists of multiset counts in Lean.",
+      "definitions": "The first triple counts the identity, the chosen three cycle and its inverse. The second counts the swaps of one with two, one with three, and two with three.",
+      "dependencies": "The count operation uses the finite permutation type and the four named permutation definitions in the target.",
+      "hypotheses": "The six group elements constitute the entire group and their counts sum to six by the cardinality hypothesis.",
+      "nonvacuity": "The profile of six identity occurrences has even entries six, zero and zero and has three zero odd counts.",
+      "quantifiers": "The two lists are computed from each universally quantified multiset and all six permutation counts are fixed by that multiset.",
+      "scope_and_credit": "The original question asks for a classification. These triples are the coordinates chosen by the formalization to represent all its inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four rows with a zero triple include the types supported in one parity class. The other six rows have four occurrences in one class and two in the other.",
+      "clause": "ten-profile-pairs",
+      "conclusion": "The ten Lean pairs have the same entries, columns, and row order as the ten pairs in the frozen manuscript.",
+      "definitions": "Each pair contains two length three lists of natural numbers, representing multiplicities in the two parity classes.",
+      "dependencies": "The two transposition subfamily agrees with Lemma Six dot One. The handoff records finite enumeration evidence for the entire table and the Lean target states the general result.",
+      "hypotheses": "Every listed row has nonnegative entries summing to six. The separate matching clause determines which exact orderings are admitted.",
+      "nonvacuity": "The first row contains six identity occurrences and the third row after exchange contains three copies of each of two transpositions.",
+      "quantifiers": "The classification disjunction ranges over the ten displayed row pairs for each input multiset of cardinality six.",
+      "scope_and_credit": "The table is the formalization’s proposed answer to the original classification. Aliabadi’s two transposition lemma supplies only its stated subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "List permutations retain zeros and all repetitions. The exchanged branch applies even when every occurrence belongs to the odd parity class.",
+      "clause": "equivalence-and-row-matching",
+      "conclusion": "Necessity sends every realization to a matching row. Sufficiency must supply a realization for every multiset that matches a row.",
+      "definitions": "The two list permutation tests express independent reorderings. The two disjuncts use the original and exchanged order of the row’s two triples.",
+      "dependencies": "The target uses logical equivalence, list membership, list permutation, conjunction and disjunction to express the two directions and the two orientations.",
+      "hypotheses": "The row choice must belong to the displayed list, and both triple comparisons must hold in the chosen orientation.",
+      "nonvacuity": "Six identities illustrate successful matching. The paper’s example of four copies of one swap and two of another fails the row test and is nonrealizable.",
+      "quantifiers": "For each admissible multiset the equivalence uses an existentially chosen table row on the right and existentially chosen realizing bijections on the left.",
+      "scope_and_credit": "Both directions address the full classification in Problem Seven dot One. Theorem Three dot Four supplies a structural criterion and Problem Seven dot Six concerns existence of obstructions across groups.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adbe8940b978cd563a1f09e399c8a2baaeb9a58747e71f99be56c10dace9b6c5",
+  "repository": "lean4human/L4H-20261211-045944-6141-ClassifyQuotientMultisetsInTheSymmetricGroupOnThreeLetters",
+  "reviewer_operation": "site-review-VGTDKqB_6TRL4OnCX8RyROu872rmLodfz5-q9WkCjuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s Problem Seven dot One asks for a complete classification for the symmetric group on three letters. The review covers the six entry domain with multiplicity, the two bijections with their ordered right quotients, all six permutation counts, the ten proposed profiles, both row orientations and independent reordering of the triples. The universal equivalence states both directions for every admissible multiset. The abelianization and cycle tiling results supply context, and the lemma for two specified transpositions supplies a subfamily check. Attribution for the original question and those results belongs to Mohsen Aliabadi. The table remains a proof obligation of the registered target.",
+  "source_digest": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32",
+  "target_id": "proposition"
+}

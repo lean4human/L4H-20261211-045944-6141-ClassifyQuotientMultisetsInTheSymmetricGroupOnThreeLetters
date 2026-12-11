@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_3=\\operatorname{Sym}(\\{1,2,3\\})$, with permutations composed from right to left.",
+      "id": "group-and-labels",
+      "lean_fragment": "  let swapAB : Equiv.Perm (Fin 3) := Equiv.swap 0 1\n  let swapAC : Equiv.Perm (Fin 3) := Equiv.swap 0 2\n  let swapBC : Equiv.Perm (Fin 3) := Equiv.swap 1 2\n  let cycle : Equiv.Perm (Fin 3) := swapAB * swapBC\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be any multiset of elements of $S_3$ of cardinality $6$, counted with multiplicity. Repeated elements are allowed, including the identity.",
+      "id": "domain-and-cardinality",
+      "lean_fragment": "  ∀ A : Multiset (Equiv.Perm (Fin 3)), A.card = 6 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Aliabadi’s definition, $A$ is quotient-realizable if there are bijections $b,c\\colon\\{1,\\ldots,6\\}\\to S_3$ such that\n$$\nA=\\{\\!\\{\\,b(i)c(i)^{-1}\\mid 1\\le i\\le 6\\,\\}\\!\\}\n$$\nas multisets.",
+      "id": "right-quotient-realization",
+      "lean_fragment": "    (∃ b c : Fin 6 → Equiv.Perm (Fin 3),\n      Function.Bijective b ∧ Function.Bijective c ∧\n        A = Finset.univ.val.map (fun i => b i * (c i)⁻¹))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $m_A(g)$ denote the multiplicity of $g$ in $A$. Set $r=(123)$. Form the triples of multiplicities of the even and odd permutations, respectively,\n$$\n\\bigl(m_A(1),m_A(r),m_A(r^{-1})\\bigr),\n\\qquad\n\\bigl(m_A((12)),m_A((13)),m_A((23))\\bigr).\n$$",
+      "id": "multiplicity-triples",
+      "lean_fragment": "    let evenCounts : List ℕ := [A.count 1, A.count cycle, A.count cycle⁻¹]\n    let oddCounts : List ℕ := [A.count swapAB, A.count swapAC, A.count swapBC]\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{array}{cc}\n(6,0,0) & (0,0,0)\\\\\n(4,1,1) & (0,0,0)\\\\\n(3,3,0) & (0,0,0)\\\\\n(2,2,2) & (0,0,0)\\\\\n(4,0,0) & (2,0,0)\\\\\n(3,1,0) & (1,1,0)\\\\\n(2,2,0) & (2,0,0)\\\\\n(2,2,0) & (1,1,0)\\\\\n(2,1,1) & (2,0,0)\\\\\n(2,1,1) & (1,1,0)\n\\end{array}\n$$",
+      "id": "ten-profile-pairs",
+      "lean_fragment": "  let profiles : List (List ℕ × List ℕ) :=\n    [([6, 0, 0], [0, 0, 0]),\n     ([4, 1, 1], [0, 0, 0]),\n     ([3, 3, 0], [0, 0, 0]),\n     ([2, 2, 2], [0, 0, 0]),\n     ([4, 0, 0], [2, 0, 0]),\n     ([3, 1, 0], [1, 1, 0]),\n     ([2, 2, 0], [2, 0, 0]),\n     ([2, 2, 0], [1, 1, 0]),\n     ([2, 1, 1], [2, 0, 0]),\n     ([2, 1, 1], [1, 1, 0])]\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The classification to prove is that $A$ is quotient-realizable if and only if these two triples match a row below. The entries within each triple may be permuted independently, and the two triples in a row may be exchanged.",
+      "id": "equivalence-and-row-matching",
+      "lean_fragment": "↔\n      ∃ profile ∈ profiles,\n        (List.Perm evenCounts profile.1 ∧ List.Perm oddCounts profile.2) ∨\n        (List.Perm evenCounts profile.2 ∧ List.Perm oddCounts profile.1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-202b419d83d8fbd303952d2c4ad41ebc34655a25",
+  "reading": {
+    "en": {
+      "contribution": "The target presents the classification as a finite table of multiplicities for even and odd permutations. The proof must show that every realizable multiset matches a row and that every multiset matching a row is realizable.",
+      "credit": "Mohsen Aliabadi posed the classification as Problem Seven dot One in the second arXiv version. His paper gives the quotient definition, proves the cycle tiling criterion, and classifies the subfamily supported on two specified transpositions. The ten row table is the proposed formal answer.",
+      "motivation": "The symmetric group on three letters is the smallest nonabelian group. A full classification shows exactly which multiplicities arise from right quotients of bijections and makes the cycle tiling obstruction explicit in this group.",
+      "statement": "Classify all quotient-realizable multisets of cardinality $6$ in $S_3$.\n\nFor every multiset $A$ of cardinality $6$ in $S_3$, let $m_A(g)$ denote the multiplicity of $g$ in $A$. Set $r=(123)$. Form the triples of multiplicities of the even and odd permutations, respectively,\n$$\n\\bigl(m_A(1),m_A(r),m_A(r^{-1})\\bigr),\n\\qquad\n\\bigl(m_A((12)),m_A((13)),m_A((23))\\bigr).\n$$\nThe classification to prove is that $A$ is quotient-realizable if and only if these two triples match a row below. The entries within each triple may be permuted independently, and the two triples in a row may be exchanged.\n\n$$\n\\begin{array}{cc}\n(6,0,0) & (0,0,0)\\\\\n(4,1,1) & (0,0,0)\\\\\n(3,3,0) & (0,0,0)\\\\\n(2,2,2) & (0,0,0)\\\\\n(4,0,0) & (2,0,0)\\\\\n(3,1,0) & (1,1,0)\\\\\n(2,2,0) & (2,0,0)\\\\\n(2,2,0) & (1,1,0)\\\\\n(2,1,1) & (2,0,0)\\\\\n(2,1,1) & (1,1,0)\n\\end{array}\n$$",
+      "title": "Classifying quotient-realizable multisets in the symmetric group on three letters"
+    },
+    "zh": {
+      "contribution": "形式化目标按奇排列和偶排列的重数给出一张有限分类表。证明须说明每个商可实现的多重集都匹配表中一行，且任何匹配一行的多重集都能由双射实现。",
+      "credit": "Mohsen Aliabadi 在论文的 arXiv 第二版第七节第一题提出此分类问题。他给出商可实现性的定义，证明循环铺砌判据，并分类了仅由两个指定换位构成的子族。十行重数表是此处待证明的分类答案。",
+      "motivation": "三字母对称群是最小的非阿贝尔群。完整分类能确定双射的右商可以产生哪些重数，并具体说明该群中的循环铺砌障碍。",
+      "statement": "对 $S_3$ 中基数为 $6$ 的所有商可实现多重集进行分类。\n\n对 $S_3$ 中任意基数为 $6$ 的多重集 $A$，以 $m_A(g)$ 表示 $g$ 在 $A$ 中的重数。令 $r=(123)$，分别取偶排列和奇排列的重数三元组\n$$\n\\bigl(m_A(1),m_A(r),m_A(r^{-1})\\bigr),\n\\qquad\n\\bigl(m_A((12)),m_A((13)),m_A((23))\\bigr).\n$$\n需证明当且仅当这两个三元组与下表的某一行匹配时，$A$ 商可实现。匹配时，两个三元组各自的分量可独立重排，同一行的两个三元组也可互换。\n\n$$\n\\begin{array}{cc}\n(6,0,0) & (0,0,0)\\\\\n(4,1,1) & (0,0,0)\\\\\n(3,3,0) & (0,0,0)\\\\\n(2,2,2) & (0,0,0)\\\\\n(4,0,0) & (2,0,0)\\\\\n(3,1,0) & (1,1,0)\\\\\n(2,2,0) & (2,0,0)\\\\\n(2,2,0) & (1,1,0)\\\\\n(2,1,1) & (2,0,0)\\\\\n(2,1,1) & (1,1,0)\n\\end{array}\n$$",
+      "title": "三个字母的对称群中商可实现多重集的分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045944-6141-ClassifyQuotientMultisetsInTheSymmetricGroupOnThreeLetters",
+  "review_scope": {
+    "boundary_cases": "Zero entries, repeated entries, and multisets supported entirely on even or odd permutations are allowed. For example, the source subfamily supported on two transpositions has its realizable cases among the first and third rows after the exchange.",
+    "correspondence": {
+      "conclusion": "Realizability is equivalent to matching one of ten pairs of triples, allowing independent reordering within the triples and exchange of the two triples.",
+      "correspondence": "Adding one to each finite type label identifies the three letters and the six enumeration indices with those in the manuscript. Counts and right quotients then agree under this relabeling.",
+      "definitions": "Definition Two dot One uses the right quotients of two bijections, with equality of multisets. The even and odd profiles count each of the six group elements separately.",
+      "hypotheses": "The multiset has elements in the symmetric group on three letters and cardinality six counted with multiplicity. Repeated elements, including the identity, are allowed.",
+      "reviewer": "site-review-VGTDKqB_6TRL4OnCX8RyROu872rmLodfz5-q9WkCjuw",
+      "scope": "The target proposes a complete answer for this fixed group. Problem Seven dot Six instead asks for an obstruction witness in each finite nonabelian group, which yields only existence information for this group.",
+      "source_statement": "Problem Seven dot One on page seventeen asks for every quotient realizable multiset of cardinality six in the symmetric group on three letters."
+    },
+    "dependencies": "The target uses Mathlib for permutations, multisets, finite enumeration and list permutations. The paper supplies the definition, and its classification of the two transposition subfamily supplies a check on the proposed table.",
+    "domains": "The alphabet consists of three letters, the two bijections share the same set of six indices, and the six multiplicities are natural numbers.",
+    "nonvacuity": "Six copies of the identity meet the size condition, are realized by two equal bijections, and match the first row.",
+    "preparer": "site-publication-202b419d83d8fbd303952d2c4ad41ebc34655a25",
+    "reviewer": "site-review-VGTDKqB_6TRL4OnCX8RyROu872rmLodfz5-q9WkCjuw",
+    "source_sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32",
+    "target_digest": "f52cc561ff38865bb563478c9bff06e43027986fecc1b04bbfa5aab2bd34a21d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi"
+    ],
+    "locator": "Section Seven, Problem Seven dot One, page seventeen of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi posed this question. His paper gives the quotient definition and the permutation reformulation, proves the cycle-tiling criterion, and classifies the special case supported on two specified transpositions.",
+    "revision": "202b419d83d8fbd303952d2c4ad41ebc34655a25",
+    "sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32"
+  },
+  "source_digest": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32",
+  "sources": {
+    "README.md": {
+      "sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let swapAB : Equiv.Perm (Fin 3) := Equiv.swap 0 1\n  let swapAC : Equiv.Perm (Fin 3) := Equiv.swap 0 2\n  let swapBC : Equiv.Perm (Fin 3) := Equiv.swap 1 2\n  let cycle : Equiv.Perm (Fin 3) := swapAB * swapBC\n  let profiles : List (List ℕ × List ℕ) :=\n    [([6, 0, 0], [0, 0, 0]),\n     ([4, 1, 1], [0, 0, 0]),\n     ([3, 3, 0], [0, 0, 0]),\n     ([2, 2, 2], [0, 0, 0]),\n     ([4, 0, 0], [2, 0, 0]),\n     ([3, 1, 0], [1, 1, 0]),\n     ([2, 2, 0], [2, 0, 0]),\n     ([2, 2, 0], [1, 1, 0]),\n     ([2, 1, 1], [2, 0, 0]),\n     ([2, 1, 1], [1, 1, 0])]\n  ∀ A : Multiset (Equiv.Perm (Fin 3)), A.card = 6 →\n    let evenCounts : List ℕ := [A.count 1, A.count cycle, A.count cycle⁻¹]\n    let oddCounts : List ℕ := [A.count swapAB, A.count swapAC, A.count swapBC]\n    (∃ b c : Fin 6 → Equiv.Perm (Fin 3),\n      Function.Bijective b ∧ Function.Bijective c ∧\n        A = Finset.univ.val.map (fun i => b i * (c i)⁻¹)) ↔\n      ∃ profile ∈ profiles,\n        (List.Perm evenCounts profile.1 ∧ List.Perm oddCounts profile.2) ∨\n        (List.Perm evenCounts profile.2 ∧ List.Perm oddCounts profile.1)\n",
+    "state": "preparing",
+    "target_digest": "f52cc561ff38865bb563478c9bff06e43027986fecc1b04bbfa5aab2bd34a21d"
+  },
+  "target_id": "proposition"
+}
