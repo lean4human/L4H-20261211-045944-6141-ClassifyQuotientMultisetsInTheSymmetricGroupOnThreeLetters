@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045944-6141-ClassifyQuotientMultisetsInTheSymmetricGroupOnThreeLetters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify all quotient-realizable multisets of cardinality $6$ in $S_3$.\n\nFor every multiset $A$ of cardinality $6$ in $S_3$, let $m_A(g)$ denote the multiplicity of $g$ in $A$. Set $r=(123)$. Form the triples of multiplicities of the even and odd permutations, respectively,\n$$\n\\bigl(m_A(1),m_A(r),m_A(r^{-1})\\bigr),\n\\qquad\n\\bigl(m_A((12)),m_A((13)),m_A((23))\\bigr).\n$$\nThe classification to prove is that $A$ is quotient-realizable if and only if these two triples match a row below. The entries within each triple may be permuted independently, and the two triples in a row may be exchanged.\n\n$$\n\\begin{array}{cc}\n(6,0,0) & (0,0,0)\\\\\n(4,1,1) & (0,0,0)\\\\\n(3,3,0) & (0,0,0)\\\\\n(2,2,2) & (0,0,0)\\\\\n(4,0,0) & (2,0,0)\\\\\n(3,1,0) & (1,1,0)\\\\\n(2,2,0) & (2,0,0)\\\\\n(2,2,0) & (1,1,0)\\\\\n(2,1,1) & (2,0,0)\\\\\n(2,1,1) & (1,1,0)\n\\end{array}\n$$",
+          "title": "Classifying quotient-realizable multisets in the symmetric group on three letters",
+          "value": "Gives a complete multiplicity criterion for right quotients of bijections in the smallest nonabelian group and determines every realizable multiset."
+        },
+        "zh": {
+          "statement": "对 $S_3$ 中基数为 $6$ 的所有商可实现多重集进行分类。\n\n对 $S_3$ 中任意基数为 $6$ 的多重集 $A$，以 $m_A(g)$ 表示 $g$ 在 $A$ 中的重数。令 $r=(123)$，分别取偶排列和奇排列的重数三元组\n$$\n\\bigl(m_A(1),m_A(r),m_A(r^{-1})\\bigr),\n\\qquad\n\\bigl(m_A((12)),m_A((13)),m_A((23))\\bigr).\n$$\n需证明当且仅当这两个三元组与下表的某一行匹配时，$A$ 商可实现。匹配时，两个三元组各自的分量可独立重排，同一行的两个三元组也可互换。\n\n$$\n\\begin{array}{cc}\n(6,0,0) & (0,0,0)\\\\\n(4,1,1) & (0,0,0)\\\\\n(3,3,0) & (0,0,0)\\\\\n(2,2,2) & (0,0,0)\\\\\n(4,0,0) & (2,0,0)\\\\\n(3,1,0) & (1,1,0)\\\\\n(2,2,0) & (2,0,0)\\\\\n(2,2,0) & (1,1,0)\\\\\n(2,1,1) & (2,0,0)\\\\\n(2,1,1) & (1,1,0)\n\\end{array}\n$$",
+          "title": "三个字母的对称群中商可实现多重集的分类",
+          "value": "以重数给出最小非阿贝尔群中双射右商多重集的完整判据，确定全部可实现的多重集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi"
+        ],
+        "locator": "Section Seven, Problem Seven dot One, page seventeen of the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Mohsen Aliabadi posed this question. His paper gives the quotient definition and the permutation reformulation, proves the cycle-tiling criterion, and classifies the special case supported on two specified transpositions.",
+        "revision": "202b419d83d8fbd303952d2c4ad41ebc34655a25",
+        "sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32"
+      },
+      "state": "preparing",
+      "target_digest": "f52cc561ff38865bb563478c9bff06e43027986fecc1b04bbfa5aab2bd34a21d"
+    }
+  }
 }
