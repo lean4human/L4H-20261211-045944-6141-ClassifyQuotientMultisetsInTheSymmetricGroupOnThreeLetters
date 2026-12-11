@@ -24,6 +24,30 @@
           "value": "以重数给出最小非阿贝尔群中双射右商多重集的完整判据，确定全部可实现的多重集。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero entries, repeated entries, and multisets supported entirely on even or odd permutations are allowed. For example, the source subfamily supported on two transpositions has its realizable cases among the first and third rows after the exchange.",
+        "correspondence": {
+          "conclusion": "Realizability is equivalent to matching one of ten pairs of triples, allowing independent reordering within the triples and exchange of the two triples.",
+          "correspondence": "Adding one to each finite type label identifies the three letters and the six enumeration indices with those in the manuscript. Counts and right quotients then agree under this relabeling.",
+          "definitions": "Definition Two dot One uses the right quotients of two bijections, with equality of multisets. The even and odd profiles count each of the six group elements separately.",
+          "hypotheses": "The multiset has elements in the symmetric group on three letters and cardinality six counted with multiplicity. Repeated elements, including the identity, are allowed.",
+          "reviewer": "site-review-VGTDKqB_6TRL4OnCX8RyROu872rmLodfz5-q9WkCjuw",
+          "scope": "The target proposes a complete answer for this fixed group. Problem Seven dot Six instead asks for an obstruction witness in each finite nonabelian group, which yields only existence information for this group.",
+          "source_statement": "Problem Seven dot One on page seventeen asks for every quotient realizable multiset of cardinality six in the symmetric group on three letters."
+        },
+        "dependencies": "The target uses Mathlib for permutations, multisets, finite enumeration and list permutations. The paper supplies the definition, and its classification of the two transposition subfamily supplies a check on the proposed table.",
+        "domains": "The alphabet consists of three letters, the two bijections share the same set of six indices, and the six multiplicities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c976e535e67830094c20dfb8aa2e0c5ddfa63e23d39a6fa3209930dcbc8d6b6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "adbe8940b978cd563a1f09e399c8a2baaeb9a58747e71f99be56c10dace9b6c5"
+        },
+        "nonvacuity": "Six copies of the identity meet the size condition, are realized by two equal bijections, and match the first row.",
+        "preparer": "site-publication-202b419d83d8fbd303952d2c4ad41ebc34655a25",
+        "reviewer": "site-review-VGTDKqB_6TRL4OnCX8RyROu872rmLodfz5-q9WkCjuw",
+        "source_sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32",
+        "target_digest": "f52cc561ff38865bb563478c9bff06e43027986fecc1b04bbfa5aab2bd34a21d"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi"
@@ -34,7 +58,7 @@
         "revision": "202b419d83d8fbd303952d2c4ad41ebc34655a25",
         "sha256": "dd3e41870765ade6285c274eb52186908ee47cc4c5308ff93202d2ce4f52cd32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f52cc561ff38865bb563478c9bff06e43027986fecc1b04bbfa5aab2bd34a21d"
     }
   }
